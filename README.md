@@ -1,6 +1,6 @@
 # COVID-19 Global Snapshot Dashboard
 
-<img width="943" height="476" alt="git" src="https://github.com/user-attachments/assets/50420e63-f387-4dc9-bdf8-fdef32fe93d1" />
+<img width="946" height="454" alt="git" src="https://github.com/user-attachments/assets/fe5c5cc3-2132-4383-b2fa-962bd3b899df" />
 
 
 A Streamlit dashboard for exploring a snapshot of COVID-19 data from 187 countries and regions. The app combines summary metrics, interactive choropleth mapping, machine-learning clustering, and model evaluation.
