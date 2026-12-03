@@ -109,12 +109,37 @@ print('\nTop Logistic Regression Coefficients:')
 print(coef.sort_values(ascending=False))
 
 import streamlit as st
+import base64
 
 st.set_page_config(page_title='COVID-19 Global Snapshot Dashboard', layout='wide')
 st.title('COVID-19 Global Snapshot Dashboard')
 st.caption('Snapshot of 187 countries: explore, compare and cluster outbreak data.')
 
 @st.cache_data
+
+def load_image_b64(path):
+    with open(path, 'rb') as f:
+        return base64.b64encode(f.read()).decode()
+
+def set_background(image_path):
+    encoded = load_image_b64(image_path)
+    st.markdown(
+        f'''
+        <style>
+        .stApp {{
+            background-image: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+                              url("data:image/jpeg;base64,{encoded}");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }}
+        </style>
+        ''',
+        unsafe_allow_html=True,
+    )
+
+set_background('assets/bg.jpg')
+
 def cluster_countries(df, k):
     xs = StandardScaler().fit_transform(build_features(df, include_region=False))
     labels = KMeans(n_clusters=k, n_init=10, random_state=42).fit_predict(xs)
@@ -169,6 +194,6 @@ else:
 fig = px.choropleth(mapped, locations='iso3', color='Colour value',
                     hover_name='Country/Region',
                     hover_data={'iso3': False, 'Colour value': False, metric: ':,.2f'},
-                    color_continuous_scale='Reds')
+                    color_continuous_scale='Greens')
 fig.update_layout(margin=dict(l=0, r=0, t=0, b=0))
 st.plotly_chart(fig, width='stretch')
